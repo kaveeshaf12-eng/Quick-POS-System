@@ -1,0 +1,8 @@
+﻿.vscode/
+bin/
+build/
+dist/
+installer-output/
+package-input/
+*.db
+pos_data*
