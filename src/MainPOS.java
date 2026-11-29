@@ -1,4 +1,4 @@
-import javax.swing.*;
+﻿import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.event.DocumentEvent;
@@ -22,29 +22,29 @@ import java.util.List;
 import java.util.Map;
 
 public class MainPOS extends JFrame {
-    // Modern Slate & Sky Palette
-    private static final Color BG_DARK = new Color(15, 23, 42);         // Slate 900
-    private static final Color BG_HEADER = new Color(30, 41, 59);       // Slate 800
-    private static final Color BG_MAIN = new Color(241, 245, 249);      // Slate 100
+
+    private static final Color BG_DARK = new Color(15, 23, 42);
+    private static final Color BG_HEADER = new Color(30, 41, 59);
+    private static final Color BG_MAIN = new Color(241, 245, 249);
     private static final Color CARD_BG = Color.WHITE;
-    private static final Color CARD_HOVER = new Color(224, 242, 254);   // Sky 100
-    private static final Color ACCENT_BLUE = new Color(2, 132, 199);    // Sky 600
-    private static final Color ACCENT_GREEN = new Color(16, 185, 129);  // Emerald 500
-    private static final Color ACCENT_PURPLE = new Color(99, 102, 241); // Indigo 500
-    private static final Color ACCENT_RED = new Color(239, 68, 68);     // Red 500
-    private static final Color ACCENT_AMBER = new Color(245, 158, 11);  // Amber 500
+    private static final Color CARD_HOVER = new Color(224, 242, 254);
+    private static final Color ACCENT_BLUE = new Color(2, 132, 199);
+    private static final Color ACCENT_GREEN = new Color(16, 185, 129);
+    private static final Color ACCENT_PURPLE = new Color(99, 102, 241);
+    private static final Color ACCENT_RED = new Color(239, 68, 68);
+    private static final Color ACCENT_AMBER = new Color(245, 158, 11);
     private static final Color TEXT_DARK = new Color(15, 23, 42);
     private static final Color TEXT_MUTED = new Color(100, 116, 139);
     private static final Color BORDER_LIGHT = new Color(203, 213, 225);
 
-    // Main Tabs & Auto-Lock State
+
     private JTabbedPane mainTabs;
     private int lastUnprotectedTabIndex = 0;
     private boolean ownerTabUnlocked = false;
     private boolean salesTabUnlocked = false;
     private JLabel liveClockLabel;
 
-    // Tab 1: POS Billing Components
+
     private JPanel categoryPanel;
     private JPanel itemsGridPanel;
     private DefaultTableModel cartModel;
@@ -52,7 +52,7 @@ public class MainPOS extends JFrame {
     private JLabel totalLabel;
     private String selectedCategory = "All";
 
-    // Tab 2: Receipt Settings Components
+
     private JComboBox<String> cmbPrinterName;
     private JCheckBox chkUseSelectedPrinter;
     private String currentLogoPath = "";
@@ -67,7 +67,7 @@ public class MainPOS extends JFrame {
     private ReceiptPreviewCanvas previewCanvas;
     private JLabel lblPreviewSizeTag;
 
-    // Tab 3: Owner Menu & Inventory Manager Components
+
     private JPanel ownerCardContainer;
     private DefaultTableModel ownerTableModel;
     private JTable ownerTable;
@@ -76,7 +76,7 @@ public class MainPOS extends JFrame {
     private JTextField txtEditId, txtEditCategory, txtEditName, txtEditPrice, txtEditStock;
     private JCheckBox chkEditAvailable;
 
-    // Tab 4: Sales Report Components
+
     private JPanel salesCardContainer;
     private JTabbedPane periodSubTabs;
     private JTextField txtReportDate;
@@ -100,7 +100,7 @@ public class MainPOS extends JFrame {
         getContentPane().setBackground(BG_MAIN);
         setLayout(new BorderLayout(0, 0));
 
-        // Intercept Close Button (X) to show Closing Confirmation & Save Tasks Dialog
+
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
@@ -108,7 +108,7 @@ public class MainPOS extends JFrame {
             }
         });
 
-        // 1. TOP HEADER BAR
+
         JPanel topBar = new JPanel(new BorderLayout());
         topBar.setBackground(BG_DARK);
         topBar.setBorder(new EmptyBorder(10, 18, 10, 18));
@@ -134,7 +134,7 @@ public class MainPOS extends JFrame {
 
         add(topBar, BorderLayout.NORTH);
 
-        // 2. CENTER CONTAINER: SMALL LIVE CLOCK STRIP ABOVE TABS + TABS
+
         JPanel centerShell = new JPanel(new BorderLayout(0, 0));
         centerShell.setBackground(BG_MAIN);
 
@@ -159,7 +159,7 @@ public class MainPOS extends JFrame {
 
         centerShell.add(clockStrip, BorderLayout.NORTH);
 
-        // Main Tabs
+
         mainTabs = new JTabbedPane();
         mainTabs.setFont(new Font("Segoe UI", Font.BOLD, 13));
         mainTabs.setBackground(BG_MAIN);
@@ -170,7 +170,7 @@ public class MainPOS extends JFrame {
         mainTabs.addTab("  Owner Menu & Inventory  ", buildOwnerTabShell());
         mainTabs.addTab("  Sales Report  ", buildSalesReportTabShell());
 
-        // Auto-lock both protected tabs whenever user moves to another tab
+
         mainTabs.addChangeListener(e -> {
             int idx = mainTabs.getSelectedIndex();
 
@@ -217,9 +217,9 @@ public class MainPOS extends JFrame {
         restoreSavedPendingCart();
     }
 
-    // =========================================================================
-    // CLOSING CONFIRMATION SMALL DIALOG & SAVE TASKS BEFORE EXIT
-    // =========================================================================
+
+
+
     private void handleApplicationClose() {
         JDialog exitDialog = new JDialog(this, "Confirm Exit - Quick POS System", true);
         exitDialog.setSize(420, 225);
@@ -230,7 +230,7 @@ public class MainPOS extends JFrame {
         container.setBackground(CARD_BG);
         container.setBorder(new EmptyBorder(18, 20, 16, 20));
 
-        // Top Title & Status Info
+
         JPanel infoStack = new JPanel();
         infoStack.setLayout(new BoxLayout(infoStack, BoxLayout.Y_AXIS));
         infoStack.setBackground(CARD_BG);
@@ -261,7 +261,7 @@ public class MainPOS extends JFrame {
         infoStack.add(chkSaveTasks);
         container.add(infoStack, BorderLayout.CENTER);
 
-        // Action Buttons Row
+
         JPanel btnRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         btnRow.setBackground(CARD_BG);
 
@@ -297,10 +297,10 @@ public class MainPOS extends JFrame {
 
     private void performSaveTasksBeforeExit() {
         try {
-            // 1. Save Receipt & Printer Settings
+
             DatabaseHelper.saveReceiptSettings(collectSettingsFromForm());
 
-            // 2. Save any active unprinted cart items so they resume on next launch
+
             List<Object[]> currentCart = new ArrayList<>();
             for (int i = 0; i < cartModel.getRowCount(); i++) {
                 currentCart.add(new Object[]{
@@ -355,9 +355,9 @@ public class MainPOS extends JFrame {
         timer.start();
     }
 
-    // =========================================================================
-    // TAB 1: POS BILLING PANEL
-    // =========================================================================
+
+
+
     private JPanel buildPosBillingPanel() {
         JPanel root = new JPanel(new BorderLayout(0, 0));
         root.setBackground(BG_MAIN);
@@ -389,7 +389,7 @@ public class MainPOS extends JFrame {
 
         root.add(centerWorkspace, BorderLayout.CENTER);
 
-        // Right Cart & Checkout Panel
+
         JPanel rightPanel = new JPanel(new BorderLayout(0, 8));
         rightPanel.setPreferredSize(new Dimension(435, 0));
         rightPanel.setBackground(CARD_BG);
@@ -541,9 +541,9 @@ public class MainPOS extends JFrame {
         return root;
     }
 
-    // =========================================================================
-    // TAB 2: RECEIPT SETTINGS & WYSIWYG LIVE GRAPHICAL PREVIEW
-    // =========================================================================
+
+
+
     private JPanel buildReceiptSettingsPanel() {
         JPanel root = new JPanel(new BorderLayout(16, 0));
         root.setBackground(BG_MAIN);
@@ -768,9 +768,9 @@ public class MainPOS extends JFrame {
         }
     }
 
-    // =========================================================================
-    // TAB 3: PASSWORD-PROTECTED OWNER MENU & INVENTORY MANAGER
-    // =========================================================================
+
+
+
     private JPanel buildOwnerTabShell() {
         ownerCardContainer = new JPanel(new CardLayout());
         ownerCardContainer.setBackground(BG_MAIN);
@@ -980,9 +980,9 @@ public class MainPOS extends JFrame {
         return root;
     }
 
-    // =========================================================================
-    // TAB 4: PASSWORD-PROTECTED SALES REPORT (PER DAY, WEEK, MONTH + PDF/PRINT)
-    // =========================================================================
+
+
+
     private JPanel buildSalesReportTabShell() {
         salesCardContainer = new JPanel(new CardLayout());
         salesCardContainer.setBackground(BG_MAIN);
@@ -1228,9 +1228,9 @@ public class MainPOS extends JFrame {
         ReceiptPrinter.printSalesReport(period + " (" + refDate + ")", cat, sort, rows, totalRev, totalQty, printer);
     }
 
-    // =========================================================================
-    // OWNER INVENTORY CRUD HELPERS
-    // =========================================================================
+
+
+
     private void refreshOwnerData() {
         String currentFilter = cmbOwnerCategoryFilter.getSelectedItem() != null
                 ? cmbOwnerCategoryFilter.getSelectedItem().toString() : "All";
@@ -1373,9 +1373,9 @@ public class MainPOS extends JFrame {
         }
     }
 
-    // =========================================================================
-    // RECEIPT PREVIEW & SETTINGS HELPERS
-    // =========================================================================
+
+
+
     private void chooseLogoFile() {
         JFileChooser chooser = new JFileChooser();
         chooser.setDialogTitle("Select Black & White Receipt Logo");
@@ -1578,9 +1578,9 @@ public class MainPOS extends JFrame {
         }
     }
 
-    // =========================================================================
-    // POS BILLING DATA & CART LOGIC
-    // =========================================================================
+
+
+
     private void refreshUI() {
         loadCategories();
         loadItems(selectedCategory);
@@ -1778,9 +1778,9 @@ public class MainPOS extends JFrame {
         return btn;
     }
 
-    // =========================================================================
-    // 5-SECOND WELCOME SPLASH POP-UP BEFORE STARTING APPLICATION
-    // =========================================================================
+
+
+
     private static void showWelcomeSplashThenLaunch() {
         JWindow splash = new JWindow();
         splash.setSize(460, 230);

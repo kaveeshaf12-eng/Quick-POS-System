@@ -1,4 +1,4 @@
-import javax.swing.*;
+﻿import javax.swing.*;
 import java.io.*;
 import java.sql.*;
 
@@ -23,7 +23,7 @@ public class CsvManager {
                     double price = rs.getDouble("price");
                     writer.printf("%s,%s,%.2f%n", cat, name, price);
                 }
-                JOptionPane.showMessageDialog(parent, "CSV Export සාර්ථකයි!");
+                JOptionPane.showMessageDialog(parent, "CSV Export à·ƒà·à¶»à·Šà¶®à¶šà¶ºà·’!");
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(parent, "Export Error: " + ex.getMessage());
             }
@@ -67,7 +67,7 @@ public class CsvManager {
                 }
                 pstmt.executeBatch();
                 conn.commit();
-                JOptionPane.showMessageDialog(parent, "Items " + count + " ක් සාර්ථකව Import වුණා!");
+                JOptionPane.showMessageDialog(parent, "Items " + count + " has been imported successfully!");
                 onComplete.run();
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(parent, "Import Error: " + ex.getMessage());

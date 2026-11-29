@@ -1,4 +1,4 @@
-import javax.swing.*;
+﻿import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
 import java.io.*;
@@ -8,7 +8,7 @@ import java.util.Properties;
 
 public class LicenseManager {
     private static final long TWO_DAYS_MS = 2L * 24L * 60L * 60L * 1000L;
-    private static final int KEY_CHECKSUM = 22942; // 8842 + 9910 + 1980 + 2210
+    private static final int KEY_CHECKSUM = 22942;
     private static final String BACKUP_FILE = ".sys_lic.dat";
 
     public static class LicenseState {
@@ -31,12 +31,12 @@ public class LicenseManager {
                 return "PAID VERSION ACTIVATED -Licensed";
             }
             if (isExpired()) {
-                return "2-DAY TRIAL EXPIRED — Product Key Activation is Required";
+                return "2-DAY TRIAL EXPIRED â€” Product Key Activation is Required";
             }
             long rem = getRemainingMs();
             long hours = rem / (1000L * 60L * 60L);
             long mins = (rem / (1000L * 60L)) % 60L;
-            return "2-DAY FREE TRIAL ACTIVE — " + hours + "h " + mins + "m Remaining";
+            return "2-DAY FREE TRIAL ACTIVE â€” " + hours + "h " + mins + "m Remaining";
         }
 
         public String getHeaderBadgeText() {
@@ -60,7 +60,7 @@ public class LicenseManager {
         state.lastSeenTime = now;
         state.activatedKey = "";
 
-        // 1. Read backup file (survives DB deletion)
+
         File backup = new File(BACKUP_FILE);
         if (backup.exists()) {
             try (FileInputStream fis = new FileInputStream(backup)) {
@@ -73,7 +73,7 @@ public class LicenseManager {
             } catch (Exception ignored) {}
         }
 
-        // 2. Read SQLite table and take earliest install / latest seen / paid status
+
         try (Connection conn = DriverManager.getConnection("jdbc:sqlite:pos_data.db");
              Statement st = conn.createStatement()) {
             st.execute("CREATE TABLE IF NOT EXISTS app_license (" +
@@ -106,7 +106,7 @@ public class LicenseManager {
     }
 
     public static void saveState(LicenseState state) {
-        // Save to SQLite
+
         try (Connection conn = DriverManager.getConnection("jdbc:sqlite:pos_data.db");
              PreparedStatement ps = conn.prepareStatement(
                      "INSERT INTO app_license (id, is_paid, install_time, last_seen, product_key) VALUES (1, ?, ?, ?, ?) " +
@@ -118,7 +118,7 @@ public class LicenseManager {
             ps.executeUpdate();
         } catch (Exception ignored) {}
 
-        // Save to hidden backup file
+
         try {
             File backup = new File(BACKUP_FILE);
             Properties p = new Properties();
@@ -198,16 +198,12 @@ public class LicenseManager {
         splash.dispose();
     }
 
-    /**
-     * Shows the Product Key pop-up after the welcome splash.
-     * Returns true if the user can enter the app (Paid, Active Trial, or newly Activated).
-     * Returns false if Trial Expired and user cancels/closes without a valid key.
-     */
+
     public static boolean promptProductKeyDialog(Component parent, LicenseState state, boolean forceLockIfExpired) {
         if (state.isPaid) return true;
 
         boolean expired = state.isExpired();
-        JDialog dialog = new JDialog((Frame) null, expired ? "Trial Expired — Product Activation Required" : "Quick POS System — License Activation", true);
+        JDialog dialog = new JDialog((Frame) null, expired ? "Trial Expired â€” Product Activation Required" : "Quick POS System â€” License Activation", true);
         dialog.setDefaultCloseOperation(JDialog.DO_NOTHING_ON_CLOSE);
 
         JPanel root = new JPanel(new BorderLayout(12, 12));
@@ -296,10 +292,7 @@ public class LicenseManager {
         return allowed[0];
     }
 
-    /**
-     * Creates the small highlighted status badge placed to the left of Date & Time.
-     * Clicking it lets a trial user enter a Product Key anytime.
-     */
+
     public static JLabel createHeaderStatusBadge(LicenseState state) {
         JLabel badge = new JLabel(state.getHeaderBadgeText());
         badge.setFont(new Font("Segoe UI", Font.BOLD, 11));
@@ -323,14 +316,14 @@ public class LicenseManager {
 
     private static void applyBadgeStyle(JLabel badge, LicenseState state) {
         if (state.isPaid) {
-            badge.setBackground(new Color(22, 163, 74));   // Highlighted Emerald Green
+            badge.setBackground(new Color(22, 163, 74));
             badge.setForeground(Color.WHITE);
             badge.setBorder(BorderFactory.createCompoundBorder(
                     BorderFactory.createLineBorder(new Color(134, 239, 172), 1),
                     new EmptyBorder(2, 8, 2, 8)
             ));
         } else {
-            badge.setBackground(new Color(217, 119, 6));   // Highlighted Amber/Orange
+            badge.setBackground(new Color(217, 119, 6));
             badge.setForeground(Color.WHITE);
             badge.setBorder(BorderFactory.createCompoundBorder(
                     BorderFactory.createLineBorder(new Color(253, 224, 71), 1),

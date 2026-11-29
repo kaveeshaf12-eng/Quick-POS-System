@@ -1,4 +1,4 @@
-import javax.imageio.ImageIO;
+﻿import javax.imageio.ImageIO;
 import javax.print.PrintService;
 import javax.print.PrintServiceLookup;
 import java.awt.*;
@@ -84,9 +84,7 @@ public class ReceiptPrinter implements Printable {
         }
     }
 
-    /**
-     * Prints or exports a Sales Report (A4 / Standard Page) to the selected Printer or Microsoft Print to PDF.
-     */
+
     public static void printSalesReport(String periodTitle, String categoryFilter, String sortLabel,
                                         List<Object[]> reportRows, double totalRevenue, int totalQty,
                                         String targetPrinterName) {
@@ -131,7 +129,7 @@ public class ReceiptPrinter implements Printable {
             g2d.drawLine(10, y, w - 10, y);
             y += 16;
 
-            // Table Header
+
             g2d.setFont(new Font("SansSerif", Font.BOLD, 9));
             g2d.drawString("Date / Time", 10, y);
             g2d.drawString("Bill No", 125, y);
@@ -143,7 +141,7 @@ public class ReceiptPrinter implements Printable {
             g2d.drawLine(10, y, w - 10, y);
             y += 14;
 
-            // Rows for this page
+
             g2d.setFont(new Font("SansSerif", Font.PLAIN, 9));
             int start = pageIndex * rowsPerPage;
             int end = Math.min(start + rowsPerPage, reportRows.size());

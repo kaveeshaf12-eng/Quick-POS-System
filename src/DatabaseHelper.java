@@ -1,4 +1,4 @@
-import java.sql.*;
+﻿import java.sql.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -168,7 +168,7 @@ public class DatabaseHelper {
         try {
             executeSaveSettingsUpdate(s);
         } catch (SQLException ex) {
-            // Auto-repair schema if an older receipt_settings_v2 table lacked printer_name
+
             if (ex.getMessage() != null && ex.getMessage().toLowerCase().contains("no such column")) {
                 try (Connection conn = connect(); Statement stmt = conn.createStatement()) {
                     stmt.execute("DROP TABLE IF EXISTS receipt_settings_v2");
